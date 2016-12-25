@@ -29,6 +29,6 @@ Firefox 50.1 [supports][1] "X-SourceMap" header for JavaScript files only. The "
 
 Google Chrome 50 and Chromium 55 DevTools supports both `X-SourceMap` and `SourceMap` headers for JavaScript and CSS.
 
-If file changing is not applicable it seems a solution may be to append a `//# sourceMappingURL=<url>` comment to a content of files dynamically on some kind of web server middleware or http proxy.
+If file changing is not applicable it seems a solution may be to append a `//# sourceMappingURL=<url>` comment to a content of files on the fly.
 
 [1]: https://github.com/mozilla/gecko/search?utf8=%E2%9C%93&q=x-sourcemap
