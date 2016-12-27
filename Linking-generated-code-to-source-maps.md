@@ -22,16 +22,16 @@ Note: The prefix for this annotation was initially `//@` however this conflicts 
 ### Browser support
 I have checked `X-SourceMap` header support in several browsers.
 
-Browser      | SourceMap | X-SourceMap | External | Inline
------------- | --------- | ----------- | -------- | ------
-Firefox 50.1 | No        | JavaScript  | Yes      | Yes
-Chrome 50    | Yes       | Yes         | Yes      | Yes
-Chromium 55  | Yes       | Yes         | Yes      | Yes
+Browser      | SourceMap | X-SourceMap | Annotation
+------------ | --------- | ----------- | ----------
+Firefox 50.1 | No        | JavaScript  | Yes
+Chrome 50    | Yes       | Yes         | Yes
+Chromium 55  | Yes       | Yes         | Yes
+
+Google Chrome 50 and Chromium 55 DevTools supports both `SourceMap` and `X-SourceMap` headers for JavaScript and CSS.
 
 Firefox 50.1 [supports][1] "X-SourceMap" header for JavaScript files only. The "X-SourceMap" header for CSS files is not supported. The "SourceMap" header is not supported at all.
 
-Google Chrome 50 and Chromium 55 DevTools supports both `X-SourceMap` and `SourceMap` headers for JavaScript and CSS.
-
-If file changing is not applicable it seems a solution may be to append a `//# sourceMappingURL=<url>` comment to a content of files on the fly.
+It seems the `//# sourceMappingURL=<url>` annotation has the greatest support by browsers now.
 
 [1]: https://github.com/mozilla/gecko/search?utf8=%E2%9C%93&q=x-sourcemap
