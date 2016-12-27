@@ -1,5 +1,6 @@
 There are two suggested ways to link source maps to the output. The first requires server support to add a HTTP header and the second requires an annotation in the source.
 
+### HTTP Header
 The HTTP header should supply the source map URL reference as:
 
 ```
@@ -8,6 +9,7 @@ SourceMap: <url>
 
 Note: previous revisions of this document recommended a header name of `X-SourceMap`. This is now deprecated; "SourceMap" is now expected.
 
+### Annotation
 The generated code may include a line at the end of the source, with the following form:
 
 Language   | Annotation
@@ -17,6 +19,7 @@ CSS        | `/*# sourceMappingURL=<url> */`
 
 Note: The prefix for this annotation was initially `//@` however this conflicts with Internet Explorer's Conditional Compilation and was changed to `//#`. It is reasonable for tools to also accept `//@` but `//#` is preferred.
 
+### Browser support
 I have checked `X-SourceMap` header support in several browsers.
 
 Browser      | SourceMap | X-SourceMap | External | Inline
